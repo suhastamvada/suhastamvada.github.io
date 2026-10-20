@@ -137,8 +137,15 @@ a:focus-visible {
   letter-spacing: -.035em;
 }
 
+.headline {
+  margin: .875rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
 .tagline {
-  margin: .75rem 0 0;
+  margin: .125rem 0 0;
   color: var(--ink-2);
 }
 

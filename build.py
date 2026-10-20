@@ -31,9 +31,10 @@ except ImportError:
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://tamvada.me"
 NAME = "Suhas Tamvada"
-TAGLINE = "Engineer in San Jose, California."
-DESCRIPTION = ("Suhas Tamvada, engineer in San Jose, CA. Thermal and fluid sciences, "
-               "from interfaces to energy transport to shipping products.")
+HEADLINE = 'MTS, Platform at <a href="https://www.etched.com">Etched</a>'
+LOCATION = "San Jose, California"
+DESCRIPTION = ("Suhas Tamvada, MTS on the platform team at Etched in San Jose, CA. Background in "
+               "thermal and fluid sciences, from interfaces to energy transport to shipping products.")
 GA_ID = "G-0B0FKP0KQW"
 
 GROUPS = [("thermals", "Thermals"), ("fluids", "Fluids"), ("misc", "Misc")]
@@ -193,7 +194,8 @@ def home(posts, v):
   <img class="portrait" src="/assets/img/prof_pic.jpg" width="300" height="400" alt="Portrait of Suhas Tamvada">
   <div class="hero-text">
     <h1 class="name">{NAME}</h1>
-    <p class="tagline">{TAGLINE}</p>
+    <p class="headline">{HEADLINE}</p>
+    <p class="tagline">{LOCATION}</p>
     <nav class="contact" aria-label="Contact">
       <a href="mailto:suhas@tamvada.me">Email</a>
       <a href="https://github.com/suhastamvada" rel="me">GitHub</a>
