@@ -2,14 +2,22 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Suhas Tamvada</title>
-    <link>https://tamvada.me</link>
-    <description>Thoughts on thermal science, engineering, and everything in between.</description>
+    <link>https://tamvada.me/</link>
+    <description>Writing by Suhas Tamvada on engineering, science and everything in between.</description>
     <atom:link href="https://tamvada.me/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Write original content</title>
+      <link>https://tamvada.me/write-original-content/</link>
+      <guid>https://tamvada.me/write-original-content/</guid>
+      <pubDate>Wed, 08 Jul 2026 00:00:00 +0000</pubDate>
+      <description>On the difference between original writing and AI-generated content, and why compelling human writing is about to become a superpower.</description>
+    </item>
+    <item>
       <title>Career FAQ</title>
-      <link>https://tamvada.me/article.html?file=career-faq.md</link>
-      <pubDate>Fri, 27 Feb 2026 00:00:00 GMT</pubDate>
-      <description>What it takes to land a mechanical engineering job at Tesla and in the industry — first principles thinking, hands-on experience, and the skills that actually matter.</description>
+      <link>https://tamvada.me/career-faq/</link>
+      <guid>https://tamvada.me/career-faq/</guid>
+      <pubDate>Fri, 27 Feb 2026 00:00:00 +0000</pubDate>
+      <description>What it takes to land a mechanical engineering job at Tesla and in the industry: first principles thinking, hands-on experience, and the skills that actually matter.</description>
     </item>
   </channel>
 </rss>

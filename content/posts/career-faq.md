@@ -1,4 +1,9 @@
-# Career FAQ
+---
+title: Career FAQ
+date: 2026-02-27
+description: What it takes to land a mechanical engineering job at Tesla and in the industry: first principles thinking, hands-on experience, and the skills that actually matter.
+old: career-faq.md
+---
 
 I get a lot of DMs and emails from students and early-career engineers asking some version of the same question: *How do I break into the industry? How do I get a job at a company like Tesla?* Instead of repeating myself, I decided to write about it.
 

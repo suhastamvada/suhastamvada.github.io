@@ -1,4 +1,9 @@
-# Write original content
+---
+title: Write original content
+date: 2026-07-08
+description: On the difference between original writing and AI-generated content, and why compelling human writing is about to become a superpower.
+old: Write-own-docs.md
+---
 
 My favorite form of content consumption is reading. I tend to watch videos and listen to podcasts here and there, but I enjoy reading the most. Lately, I have been thinking about what kind of material I like to read, and what I gravitate towards. I am not talking about the content of the material as much as I am referring to the style of writing.
 

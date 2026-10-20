@@ -10,9 +10,9 @@
       "Data Centers"
     ],
     "images": [
-      "assets/img/MembraneHeatSink.jpg",
-      "assets/img/MHS_performance.jpg",
-      "assets/img/DC_resistance.jpg"
+      "/assets/img/MembraneHeatSink.jpg",
+      "/assets/img/MHS_performance.jpg",
+      "/assets/img/DC_resistance.jpg"
     ],
     "papers": [
       {
@@ -38,7 +38,7 @@
       "Scaling Analysis"
     ],
     "images": [
-      "assets/img/CHF_S_curve.png"
+      "/assets/img/CHF_S_curve.jpg"
     ],
     "papers": [
       {
@@ -59,7 +59,7 @@
       "High-Speed Imaging"
     ],
     "images": [
-      "assets/img/1_slide_PRL_2024_Summary.jpg"
+      "/assets/img/1_slide_PRL_2024_Summary.jpg"
     ],
     "papers": [
       {
@@ -81,7 +81,7 @@
       "High-Speed Imaging"
     ],
     "images": [
-      "assets/img/Dry_Ice_1_slide_Summary.jpg"
+      "/assets/img/Dry_Ice_1_slide_Summary.jpg"
     ],
     "papers": [
       {
@@ -103,7 +103,7 @@
       "Python"
     ],
     "images": [
-      "assets/img/Drops_yin_yang.jpg"
+      "/assets/img/Drops_yin_yang.jpg"
     ],
     "papers": [],
     "github": "https://github.com/suhastamvada/drop_coalescence",
@@ -121,7 +121,7 @@
       "Scaling Analysis"
     ],
     "images": [
-      "assets/img/JCIS_spreading.jpg"
+      "/assets/img/JCIS_spreading.jpg"
     ],
     "papers": [
       {
@@ -143,7 +143,7 @@
       "FEA"
     ],
     "images": [
-      "assets/img/HeadRestraint_1_slide_Summary.png"
+      "/assets/img/HeadRestraint_1_slide_Summary.jpg"
     ],
     "papers": [],
     "group": "misc",

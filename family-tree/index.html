@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suhas Family Tree</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 :root{
   color-scheme: light;
-  --surface-0:#ffffff; --surface-1:#fbfbf9; --surface-2:#f4f4f1; --surface-3:#ecebe7;
-  --border:#e2e1db; --border-strong:#cfcec7;
-  --text-primary:#14140f; --text-secondary:#56554e; --text-muted:#8d8c83;
+  --surface-0:#fffdf8; --surface-1:#f4efe4; --surface-2:#ece5d6; --surface-3:#e3dbcb;
+  --border:#d9d0bf; --border-strong:#c6bba6;
+  --text-primary:#2a2826; --text-secondary:#5a554f; --text-muted:#8a8378;
   --male:#2a78d6; --female:#e87ba4; --unknown:#8d8c83;
   --male-fill:#dee9f8; --female-fill:#fbebf1; --unknown-fill:#ececeb;
   --accent:#14140f;
@@ -53,6 +54,7 @@
 }
 
 *{box-sizing:border-box}
+#themeBtn{display:none}
 html,body{height:100%}
 body{
   margin:0; background:var(--surface-1); color:var(--text-primary);

@@ -1,43 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 :root {
-  --bg: #faf9f6;
-  --panel: #ffffff;
-  --text: #2d2d2d;
-  --heading: #1a1a1a;
-  --muted: #6b7280;
-  --border: #e5e5e5;
-  --accent: #3d5a80;
+  color-scheme: light;
+  --bg: #f4efe4;
+  --panel: #fffdf8;
+  --text: #2a2826;
+  --heading: #2a2826;
+  --muted: #66605a;
+  --border: #d9d0bf;
+  --accent: #6c1d2a;
 
-  /* Grid colors — light theme */
-  --lived: #d64949;
-  --current: #1da865;
-  --current-ring: rgba(29, 168, 101, 0.35);
-  --remaining: #3d5a80;
-  --sleep: #9aa1ad;
+  /* Grid colors */
+  --lived: #6c1d2a;
+  --current: #c58b1c;
+  --current-ring: rgba(197, 139, 28, 0.35);
+  --remaining: #d6ccb8;
+  --sleep: #a89f90;
 
   --radius: 8px;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --cell-size: 13px;
   --cell-gap: 4px;
   --content-width: 680px;
-}
-
-[data-theme="dark"] {
-  --bg: #1a1a2e;
-  --panel: #16213e;
-  --text: #e0e0e0;
-  --heading: #f0f0f0;
-  --muted: #9ca3af;
-  --border: #2d3748;
-  --accent: #7eb8da;
-
-  /* Grid colors — dark theme */
-  --lived: #b34747;
-  --current: #3ddc97;
-  --current-ring: rgba(61, 220, 151, 0.4);
-  --remaining: #7eb8da;
-  --sleep: #4d5361;
 }
 
 * { box-sizing: border-box; }
@@ -84,34 +73,10 @@ body {
 .site-title {
   margin: 0;
   font-size: 1.9rem;
-  font-weight: 700;
-  color: var(--heading);
+  font-weight: 620;
+  color: var(--accent);
   letter-spacing: -0.02em;
   line-height: 1.2;
-}
-
-.theme-toggle {
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  width: 2rem;
-  height: 2rem;
-  font-size: 1rem;
-  cursor: pointer;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s, border-color 0.2s;
-  line-height: 1;
-  padding: 0;
-  flex-shrink: 0;
-  margin-top: 0.4rem;
-}
-
-.theme-toggle:hover {
-  color: var(--heading);
-  border-color: var(--heading);
 }
 
 .page {

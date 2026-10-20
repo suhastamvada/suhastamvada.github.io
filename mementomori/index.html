@@ -5,20 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Visualize your time in life. All calculations happen in your browser.">
   <title>Memento Mori</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=6">
   <link rel="canonical" href="https://tamvada.me/mementomori/">
 
-  <!-- Dark mode: apply saved theme before CSS loads to prevent flash -->
-  <script>
-    (function() {
-      var theme = localStorage.getItem('theme') ||
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
 </head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0B0FKP0KQW"></script>
@@ -35,7 +25,6 @@
         <a href="/" class="back-home">&larr; tamvada.me</a>
         <h1 class="site-title">Memento Mori</h1>
     </div>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode"></button>
   </header>
 
   <main class="page">
@@ -94,26 +83,9 @@
   </main>
 
   <footer class="page-footer">
-    <p>© 2026 Suhas Tamvada. All rights reserved. <a href="/">tamvada.me</a></p>
+    <p><a href="/">Suhas Tamvada</a></p>
   </footer>
 
   <script src="script.js?v=3"></script>
-  <script>
-    (function() {
-      var btn = document.getElementById('theme-toggle');
-      function updateIcon() {
-        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        btn.textContent = isDark ? '☀' : '☾';
-      }
-      updateIcon();
-      btn.addEventListener('click', function() {
-        var current = document.documentElement.getAttribute('data-theme');
-        var next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        updateIcon();
-      });
-    })();
-  </script>
 </body>
 </html>
