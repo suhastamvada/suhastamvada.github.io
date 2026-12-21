@@ -31,10 +31,12 @@ except ImportError:
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://tamvada.me"
 NAME = "Suhas Tamvada"
-HEADLINE = 'MTS, Platform at <a href="https://www.etched.com">Etched</a>'
 LOCATION = "San Jose, California"
 DESCRIPTION = ("Suhas Tamvada, MTS on the platform team at Etched in San Jose, CA. Background in "
                "thermal and fluid sciences, from interfaces to energy transport to shipping products.")
+DEK = ('Thermal and hardware engineer. Member of Technical Staff on the platform team at '
+       '<a href="https://www.etched.com">Etched</a>, working on the hardware platform that '
+       "Etched's AI chips run on.")
 GA_ID = "G-0B0FKP0KQW"
 
 GROUPS = [("thermals", "Thermals"), ("fluids", "Fluids"), ("misc", "Misc")]
@@ -118,6 +120,7 @@ def parse_post(filename):
         "title": meta["title"],
         "date": date.fromisoformat(meta["date"]),
         "description": meta.get("description", ""),
+        "blurb": meta.get("blurb") or meta.get("description", ""),
         "old": meta.get("old", filename),
         "body": body,
     }
@@ -129,6 +132,10 @@ def long_date(d):
 
 def short_date(d):
     return d.strftime("%b %Y")
+
+
+def pad(n):
+    return f"{n:02d}"
 
 
 # ── Page shell ──────────────────────────────────────────────────────────
@@ -151,10 +158,12 @@ def page(*, title, body, path, description=DESCRIPTION, og_type="website",
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/img/prof_pic.jpg">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f4efe4">
+<meta name="theme-color" content="#faf9f6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="/feed.xml">
-<link rel="preload" href="/assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css?v={css_version}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
@@ -166,72 +175,125 @@ def page(*, title, body, path, description=DESCRIPTION, og_type="website",
 """
 
 
-def masthead(crumbs=()):
-    """Small top line on inner pages: the name, then where you are."""
-    parts = [f'<a class="wordmark" href="/">{NAME}</a>']
-    for label, href in crumbs:
-        parts.append(f'<a href="{href}">{esc(label)}</a>')
-    return '<header class="masthead">' + '<span class="sep">/</span>'.join(parts) + "</header>"
+def site_header(*, home=False):
+    prefix = "" if home else "/"
+    return f"""<header class="bar">
+    <a class="brand" href="/">{NAME}</a>
+    <nav aria-label="Sections">
+      <a href="{prefix}#about">About</a>
+      <a href="{prefix}#projects">Projects</a>
+      <a href="{prefix}#writing">Writing</a>
+      <a href="{prefix}#contact">Contact</a>
+    </nav>
+  </header>"""
 
 
-FOOTER = f"""<footer class="colophon">
-  <a href="/">{NAME}</a>
-  <a href="mailto:suhas@tamvada.me">suhas@tamvada.me</a>
-  <a href="/feed.xml">RSS</a>
-</footer>"""
+def crumbs(items=()):
+    if len(items) < 2:
+        return ""
+    parts = [
+        f'<span class="crumb"><a href="{href}">{esc(label)}</a></span>'
+        for label, href in items
+    ]
+    return '<nav class="crumbs mono" aria-label="Breadcrumb">' + "".join(parts) + "</nav>"
+
+
+FOOTER = f"""<footer class="colophon mono">
+    <span>© {NAME} · {LOCATION}</span>
+    <span class="fl"><a href="mailto:suhas@tamvada.me">Email</a><a href="/feed.xml">RSS</a></span>
+  </footer>"""
+
+
+def index_row(*, href, num, title, blurb, meta, arrow="↗", external=False):
+    extra = ' rel="noopener noreferrer"' if external else ""
+    return (
+        f'      <li><a class="row" href="{esc(href)}"{extra}>'
+        f'<span class="num">{esc(num)}</span>'
+        f'<span class="t">{esc(title)}</span>'
+        f'<span class="d">{esc(blurb)}</span>'
+        f'<span class="yr">{esc(meta)}</span>'
+        f'<span class="ar">{arrow}</span>'
+        f"</a></li>"
+    )
 
 
 # ── Pages ───────────────────────────────────────────────────────────────
 
 def home(posts, v):
     rows = "\n".join(
-        f'        <li><a href="/{p["slug"]}/">{esc(p["title"])}</a>'
-        f'<time datetime="{p["date"].isoformat()}">{short_date(p["date"])}</time></li>'
-        for p in posts)
+        index_row(
+            href=f"/{p['slug']}/",
+            num=pad(i),
+            title=p["title"],
+            blurb=p["blurb"],
+            meta=short_date(p["date"]),
+            arrow="→",
+        )
+        for i, p in enumerate(posts, 1)
+    )
     content = re.sub(r"<!--.*?-->\s*", "", read("content/home.html"), count=1, flags=re.S)
-    body = f"""<main class="sheet">
-<header class="hero">
-  <img class="portrait" src="/assets/img/prof_pic.jpg" width="300" height="400" alt="Portrait of Suhas Tamvada">
-  <div class="hero-text">
-    <h1 class="name">{NAME}</h1>
-    <p class="headline">{HEADLINE}</p>
-    <p class="tagline">{LOCATION}</p>
-    <nav class="contact" aria-label="Contact">
-      <a href="mailto:suhas@tamvada.me">Email</a>
-      <a href="https://github.com/suhastamvada" rel="me">GitHub</a>
-      <a href="https://x.com/SuhasTamvada" rel="me">X</a>
-      <a href="https://www.linkedin.com/in/suhastamvada/" rel="me">LinkedIn</a>
-    </nav>
+    body = f"""<div class="page">
+  {site_header(home=True)}
+
+  <div class="hero">
+    <div>
+      <span class="kicker mono">Personal site · tamvada.me</span>
+      <h1>Suhas<br>Tamvada</h1>
+      <p class="dek">{DEK}</p>
+    </div>
+    <figure class="portrait">
+      <img src="/assets/img/prof_pic.jpg" width="300" height="400" alt="Portrait of Suhas Tamvada">
+      <figcaption class="mono"><span>Portrait</span><span>San Jose</span></figcaption>
+    </figure>
   </div>
-</header>
+
+  <div class="strip">
+    <div><span class="mono">Now</span><p>MTS, Platform · Etched</p></div>
+    <div><span class="mono">Previously</span><p>Tesla · Power electronics</p></div>
+    <div><span class="mono">Education</span><p>PhD ME · Univ. of Florida</p></div>
+    <div><span class="mono">Based in</span><p>San Jose, California</p></div>
+  </div>
+
+  <nav class="contact" id="contact" aria-label="Contact and social links">
+    <span class="mono">Get in touch</span>
+    <a class="primary" href="mailto:suhas@tamvada.me">suhas@tamvada.me <span class="ar">↗</span></a>
+    <a href="https://github.com/suhastamvada" rel="me">GitHub <span class="ar">↗</span></a>
+    <a href="https://x.com/SuhasTamvada" rel="me">X <span class="ar">↗</span></a>
+    <a href="https://www.linkedin.com/in/suhastamvada/" rel="me">LinkedIn <span class="ar">↗</span></a>
+    <a href="/feed.xml">RSS <span class="ar">↗</span></a>
+  </nav>
 
 {content.strip()}
 
-<section class="index-section">
-    <h2>Writing</h2>
-    <ul class="rows dated">
+  <section id="writing">
+    <div class="sec-head"><h2>Writing</h2><span class="mono">03</span></div>
+    <ul class="index writing">
 {rows}
     </ul>
-</section>
-</main>
-{FOOTER}"""
+  </section>
+
+  {FOOTER}
+</div>"""
     write("index.html", page(title=NAME, body=body, path="/", css_version=v, body_class="home"))
 
 
 def post_page(p, v):
-    body = f"""{masthead()}
-<main class="sheet">
-<article class="essay">
-  <header>
-    <h1>{esc(p["title"])}</h1>
-    <time datetime="{p["date"].isoformat()}">{long_date(p["date"])}</time>
-  </header>
-  <div class="prose">
+    body = f"""<div class="page">
+  {site_header()}
+  {crumbs([("Writing", "/#writing"), (p["title"], f"/{p['slug']}/")])}
+  <main class="sheet">
+    <article class="essay">
+      <header>
+        <h1>{esc(p["title"])}</h1>
+        <time datetime="{p["date"].isoformat()}">{long_date(p["date"])}</time>
+      </header>
+      <div class="prose">
 {p["body"]}
-  </div>
-</article>
-</main>
-{FOOTER}"""
+      </div>
+    </article>
+  </main>
+  {FOOTER}
+</div>"""
     write(f"{p['slug']}/index.html",
           page(title=p["title"], body=body, path=f"/{p['slug']}/",
                description=p["description"] or DESCRIPTION, og_type="article", css_version=v))
@@ -258,20 +320,27 @@ def project_page(p, v):
     first = figure_html(imgs[0], f'{p["name"]}, figure 1') if imgs else ""
     rest = "".join(figure_html(s, f'{p["name"]}, figure {i}') for i, s in enumerate(imgs[1:], 2))
     group_label = dict(GROUPS).get(p.get("group"), "")
-    body = f"""{masthead([("Projects", "/projects/")] + ([(group_label, f"/projects/{p['group']}/")] if group_label else []))}
-<main class="sheet">
-<article class="project">
-  <header>
-    <h1>{esc(p["name"])}</h1>
-    <p class="meta"><span>{esc(p.get("year", ""))}</span>{f"<span>{tags}</span>" if tags else ""}</p>
-  </header>
-  {first}
-  <p class="lede">{esc(p.get("summary", ""))}</p>
-  {links_html}
-  {rest}
-</article>
-</main>
-{FOOTER}"""
+    trail = [("Projects", "/projects/")]
+    if group_label:
+        trail.append((group_label, f"/projects/{p['group']}/"))
+    trail.append((p["name"], f"/projects/{p['id']}/"))
+    body = f"""<div class="page">
+  {site_header()}
+  {crumbs(trail)}
+  <main class="sheet">
+    <article class="project">
+      <header>
+        <h1>{esc(p["name"])}</h1>
+        <p class="meta"><span>{esc(p.get("year", ""))}</span>{f"<span>{tags}</span>" if tags else ""}</p>
+      </header>
+      {first}
+      <p class="lede">{esc(p.get("summary", ""))}</p>
+      {links_html}
+      {rest}
+    </article>
+  </main>
+  {FOOTER}
+</div>"""
     write(f"projects/{p['id']}/index.html",
           page(title=p["name"], body=body, path=f"/projects/{p['id']}/",
                description=p.get("blurb") or DESCRIPTION, css_version=v))
@@ -279,57 +348,69 @@ def project_page(p, v):
 
 def project_rows(items):
     return "\n".join(
-        f'    <li><a href="/projects/{p["id"]}/">{esc(p["name"])}</a>'
-        f'<time>{esc(p.get("year", ""))}</time>'
-        f'<span class="row-note">{esc(p.get("blurb", ""))}</span></li>'
-        for p in items)
+        index_row(
+            href=f"/projects/{p['id']}/",
+            num=pad(i),
+            title=p["name"],
+            blurb=p.get("blurb", ""),
+            meta=p.get("year", ""),
+        )
+        for i, p in enumerate(items, 1)
+    )
 
 
 def project_index(projects, v):
     sections = []
-    for key, label in GROUPS:
+    for n, (key, label) in enumerate(GROUPS, 1):
         items = [p for p in projects if p.get("group") == key]
         if items:
-            sections.append(f"""<section class="index-section">
-  <h2><a href="/projects/{key}/">{label}</a></h2>
-  <ul class="rows dated">
+            sections.append(f"""<section>
+    <div class="sec-head"><h2><a href="/projects/{key}/">{label}</a></h2><span class="mono">{pad(n)}</span></div>
+    <ul class="index">
 {project_rows(items)}
-  </ul>
-</section>""")
-    body = f"""{masthead()}
-<main class="sheet">
-<h1 class="page-title">Projects</h1>
-<p class="intro">Research from my undergrad, Master's, PhD and postdoc, plus a few side projects.</p>
-{chr(10).join(sections)}
-</main>
-{FOOTER}"""
+    </ul>
+  </section>""")
+    body = f"""<div class="page">
+  {site_header()}
+  <main class="sheet">
+    <h1 class="page-title">Projects</h1>
+    <p class="intro">Research from my undergrad, Master's, PhD and postdoc, plus a few side projects.</p>
+    {chr(10).join(sections)}
+  </main>
+  {FOOTER}
+</div>"""
     write("projects/index.html", page(title="Projects", body=body, path="/projects/", css_version=v))
 
     for key, label in GROUPS:
         items = [p for p in projects if p.get("group") == key]
         if not items:
             continue
-        body = f"""{masthead([("Projects", "/projects/")])}
-<main class="sheet">
-<h1 class="page-title">{label}</h1>
-<section class="index-section">
-  <ul class="rows dated">
+        body = f"""<div class="page">
+  {site_header()}
+  {crumbs([("Projects", "/projects/"), (label, f"/projects/{key}/")])}
+  <main class="sheet">
+    <h1 class="page-title">{label}</h1>
+    <section>
+      <ul class="index">
 {project_rows(items)}
-  </ul>
-</section>
-</main>
-{FOOTER}"""
+      </ul>
+    </section>
+  </main>
+  {FOOTER}
+</div>"""
         write(f"projects/{key}/index.html",
               page(title=label, body=body, path=f"/projects/{key}/", css_version=v))
 
 
 def not_found(v):
-    body = f"""{masthead()}
-<main class="sheet">
-<h1 class="page-title">Nothing here</h1>
-<p class="intro">This page doesn't exist, or it moved. Everything is linked from the <a href="/">home page</a>.</p>
-</main>
-{FOOTER}"""
+    body = f"""<div class="page">
+  {site_header()}
+  <main class="sheet">
+    <h1 class="page-title">Nothing here</h1>
+    <p class="intro">This page doesn't exist, or it moved. Everything is linked from the <a href="/">home page</a>.</p>
+  </main>
+  {FOOTER}
+</div>"""
     write("404.html", page(title="Not found", body=body, path="/404.html", css_version=v))
 
 

@@ -2,6 +2,7 @@
 title: Write original content
 date: 2026-07-08
 description: On the difference between original writing and AI-generated content, and why compelling human writing is about to become a superpower.
+blurb: On original writing vs. AI-generated content, and why human writing is becoming a superpower.
 old: Write-own-docs.md
 ---
 

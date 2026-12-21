@@ -1,52 +1,74 @@
 <!--
   Home page content. build.py drops this into the home page template.
-  The bio is the <section class="bio"> block; the project list below it is
-  hand-curated. The writing list is generated from content/posts/.
+  The bio is the About section; the project list below it is hand-curated.
+  The writing list is generated from content/posts/.
 -->
-<section class="bio">
-    <p>
-        I grew up in Hyderabad, India, where I got my B.Tech in Mechanical Engineering
-        and <a href="/projects/head-restraint/">optimized automobile head restraints</a>
-        to reduce whiplash in rear-end collisions for my undergraduate thesis.
-    </p>
-    <p>
-        I then moved to Chicago for my Master's to study
-        <a href="/projects/fluids/">fluid interface interactions</a>,
-        with implications for oil spills, emulsions, and targeted drug delivery.
-    </p>
-    <p>
-        Later, I got my PhD at the University of Florida, researching
-        <a href="/projects/chf-physics/">thermal transport at interfaces</a>
-        and developing <a href="/projects/membrane-heat-sink/">data center cooling applications</a>.
-    </p>
-    <p>
-        A Bay Area internship during my PhD opened my eyes to the world of building
-        products. I found more joy in shipping a product than publishing a paper, and it
-        took me to Tesla, where I worked on thermal management of power electronics.
-    </p>
-    <p>
-        I'm now a Member of Technical Staff on the platform team at
-        <a href="https://www.etched.com">Etched</a>, working on the hardware platform
-        that Etched's AI chips run on.
-    </p>
-    <p>
-        My current interests include nuclear energy, diffusion models in machine learning,
-        cryptography, and quantum computing. Please reach out if you want to talk more!
-    </p>
+<section id="about" class="about">
+    <div class="sec-head"><h2>About</h2><span class="mono">01</span></div>
+    <div class="bio">
+        <p>
+            I grew up in Hyderabad, India, where I got my B.Tech in Mechanical Engineering
+            and <a href="/projects/head-restraint/">optimized automobile head restraints</a>
+            to reduce whiplash in rear-end collisions for my undergraduate thesis.
+        </p>
+        <p>
+            I then moved to Chicago for my Master's to study
+            <a href="/projects/fluids/">fluid interface interactions</a>,
+            with implications for oil spills, emulsions, and targeted drug delivery.
+        </p>
+        <p>
+            Later, I got my PhD at the University of Florida, researching
+            <a href="/projects/chf-physics/">thermal transport at interfaces</a>
+            and developing <a href="/projects/membrane-heat-sink/">data center cooling applications</a>.
+        </p>
+        <p>
+            A Bay Area internship during my PhD opened my eyes to the world of building
+            products. I found more joy in shipping a product than publishing a paper, and it
+            took me to Tesla, where I worked on thermal management of power electronics.
+        </p>
+        <p>
+            I'm now a Member of Technical Staff on the platform team at
+            <a href="https://www.etched.com">Etched</a>, working on the hardware platform
+            that Etched's AI chips run on.
+        </p>
+        <p>
+            My current interests include nuclear energy, diffusion models in machine learning,
+            cryptography, and quantum computing. Please reach out if you want to talk more!
+        </p>
+    </div>
 </section>
 
-<section class="index-section">
-    <h2>Projects</h2>
-    <ul class="rows">
-        <li>
-            <a href="/mementomori/">Memento Mori</a>
-            <span class="row-note">Your life in weeks, lived and remaining.</span>
-        </li>
-        <li>
-            <a href="/projects/drop-coalescence-simulation/">Drop Coalescence Simulation</a>
-            <span class="row-note">Open-source CFD of a drop merging into a pool.</span>
-        </li>
-        <!-- TODO: add FollowMe here once it's ready to publish -->
+<section id="projects">
+    <div class="sec-head"><h2>Projects</h2><span class="mono">02</span></div>
+    <ul class="index">
+        <li><a class="row" href="/mementomori/">
+            <span class="num">01</span>
+            <span class="t">Memento Mori</span>
+            <span class="d">Your life in weeks, lived and remaining.</span>
+            <span class="yr">Web</span>
+            <span class="ar">↗</span>
+        </a></li>
+        <li><a class="row" href="/family-tree/">
+            <span class="num">02</span>
+            <span class="t">Family Tree</span>
+            <span class="d">Interactive family tree web app.</span>
+            <span class="yr">Web</span>
+            <span class="ar">↗</span>
+        </a></li>
+        <li><a class="row" href="/projects/drop-coalescence-simulation/">
+            <span class="num">03</span>
+            <span class="t">Drop Coalescence Simulation</span>
+            <span class="d">Open-source CFD of a drop merging into a pool.</span>
+            <span class="yr">2024</span>
+            <span class="ar">↗</span>
+        </a></li>
+        <li><a class="row" href="https://suhastamvada.com">
+            <span class="num">04</span>
+            <span class="t">KYC — Know Your Citizen</span>
+            <span class="d">Open, citizen-drafted civic reforms for India.</span>
+            <span class="yr">v0.1</span>
+            <span class="ar">↗</span>
+        </a></li>
     </ul>
-    <p class="more"><a href="/projects/">All research projects</a></p>
+    <p class="more"><a href="/projects/">All research projects <span>→</span></a></p>
 </section>

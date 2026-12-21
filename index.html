@@ -12,91 +12,138 @@
 <meta property="og:url" content="https://tamvada.me/">
 <meta property="og:image" content="https://tamvada.me/assets/img/prof_pic.jpg">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f4efe4">
+<meta name="theme-color" content="#faf9f6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Suhas Tamvada" href="/feed.xml">
-<link rel="preload" href="/assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=6dfdeec9">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=b7d1ecc4">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0B0FKP0KQW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0B0FKP0KQW');</script>
 </head>
 <body class="home">
-<main class="sheet">
-<header class="hero">
-  <img class="portrait" src="/assets/img/prof_pic.jpg" width="300" height="400" alt="Portrait of Suhas Tamvada">
-  <div class="hero-text">
-    <h1 class="name">Suhas Tamvada</h1>
-    <p class="headline">MTS, Platform at <a href="https://www.etched.com">Etched</a></p>
-    <p class="tagline">San Jose, California</p>
-    <nav class="contact" aria-label="Contact">
-      <a href="mailto:suhas@tamvada.me">Email</a>
-      <a href="https://github.com/suhastamvada" rel="me">GitHub</a>
-      <a href="https://x.com/SuhasTamvada" rel="me">X</a>
-      <a href="https://www.linkedin.com/in/suhastamvada/" rel="me">LinkedIn</a>
+<div class="page">
+  <header class="bar">
+    <a class="brand" href="/">Suhas Tamvada</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="kicker mono">Personal site · tamvada.me</span>
+      <h1>Suhas<br>Tamvada</h1>
+      <p class="dek">Thermal and hardware engineer. Member of Technical Staff on the platform team at <a href="https://www.etched.com">Etched</a>, working on the hardware platform that Etched's AI chips run on.</p>
+    </div>
+    <figure class="portrait">
+      <img src="/assets/img/prof_pic.jpg" width="300" height="400" alt="Portrait of Suhas Tamvada">
+      <figcaption class="mono"><span>Portrait</span><span>San Jose</span></figcaption>
+    </figure>
   </div>
-</header>
 
-<section class="bio">
-    <p>
-        I grew up in Hyderabad, India, where I got my B.Tech in Mechanical Engineering
-        and <a href="/projects/head-restraint/">optimized automobile head restraints</a>
-        to reduce whiplash in rear-end collisions for my undergraduate thesis.
-    </p>
-    <p>
-        I then moved to Chicago for my Master's to study
-        <a href="/projects/fluids/">fluid interface interactions</a>,
-        with implications for oil spills, emulsions, and targeted drug delivery.
-    </p>
-    <p>
-        Later, I got my PhD at the University of Florida, researching
-        <a href="/projects/chf-physics/">thermal transport at interfaces</a>
-        and developing <a href="/projects/membrane-heat-sink/">data center cooling applications</a>.
-    </p>
-    <p>
-        A Bay Area internship during my PhD opened my eyes to the world of building
-        products. I found more joy in shipping a product than publishing a paper, and it
-        took me to Tesla, where I worked on thermal management of power electronics.
-    </p>
-    <p>
-        I'm now a Member of Technical Staff on the platform team at
-        <a href="https://www.etched.com">Etched</a>, working on the hardware platform
-        that Etched's AI chips run on.
-    </p>
-    <p>
-        My current interests include nuclear energy, diffusion models in machine learning,
-        cryptography, and quantum computing. Please reach out if you want to talk more!
-    </p>
+  <div class="strip">
+    <div><span class="mono">Now</span><p>MTS, Platform · Etched</p></div>
+    <div><span class="mono">Previously</span><p>Tesla · Power electronics</p></div>
+    <div><span class="mono">Education</span><p>PhD ME · Univ. of Florida</p></div>
+    <div><span class="mono">Based in</span><p>San Jose, California</p></div>
+  </div>
+
+  <nav class="contact" id="contact" aria-label="Contact and social links">
+    <span class="mono">Get in touch</span>
+    <a class="primary" href="mailto:suhas@tamvada.me">suhas@tamvada.me <span class="ar">↗</span></a>
+    <a href="https://github.com/suhastamvada" rel="me">GitHub <span class="ar">↗</span></a>
+    <a href="https://x.com/SuhasTamvada" rel="me">X <span class="ar">↗</span></a>
+    <a href="https://www.linkedin.com/in/suhastamvada/" rel="me">LinkedIn <span class="ar">↗</span></a>
+    <a href="/feed.xml">RSS <span class="ar">↗</span></a>
+  </nav>
+
+<section id="about" class="about">
+    <div class="sec-head"><h2>About</h2><span class="mono">01</span></div>
+    <div class="bio">
+        <p>
+            I grew up in Hyderabad, India, where I got my B.Tech in Mechanical Engineering
+            and <a href="/projects/head-restraint/">optimized automobile head restraints</a>
+            to reduce whiplash in rear-end collisions for my undergraduate thesis.
+        </p>
+        <p>
+            I then moved to Chicago for my Master's to study
+            <a href="/projects/fluids/">fluid interface interactions</a>,
+            with implications for oil spills, emulsions, and targeted drug delivery.
+        </p>
+        <p>
+            Later, I got my PhD at the University of Florida, researching
+            <a href="/projects/chf-physics/">thermal transport at interfaces</a>
+            and developing <a href="/projects/membrane-heat-sink/">data center cooling applications</a>.
+        </p>
+        <p>
+            A Bay Area internship during my PhD opened my eyes to the world of building
+            products. I found more joy in shipping a product than publishing a paper, and it
+            took me to Tesla, where I worked on thermal management of power electronics.
+        </p>
+        <p>
+            I'm now a Member of Technical Staff on the platform team at
+            <a href="https://www.etched.com">Etched</a>, working on the hardware platform
+            that Etched's AI chips run on.
+        </p>
+        <p>
+            My current interests include nuclear energy, diffusion models in machine learning,
+            cryptography, and quantum computing. Please reach out if you want to talk more!
+        </p>
+    </div>
 </section>
 
-<section class="index-section">
-    <h2>Projects</h2>
-    <ul class="rows">
-        <li>
-            <a href="/mementomori/">Memento Mori</a>
-            <span class="row-note">Your life in weeks, lived and remaining.</span>
-        </li>
-        <li>
-            <a href="/projects/drop-coalescence-simulation/">Drop Coalescence Simulation</a>
-            <span class="row-note">Open-source CFD of a drop merging into a pool.</span>
-        </li>
-        <!-- TODO: add FollowMe here once it's ready to publish -->
+<section id="projects">
+    <div class="sec-head"><h2>Projects</h2><span class="mono">02</span></div>
+    <ul class="index">
+        <li><a class="row" href="/mementomori/">
+            <span class="num">01</span>
+            <span class="t">Memento Mori</span>
+            <span class="d">Your life in weeks, lived and remaining.</span>
+            <span class="yr">Web</span>
+            <span class="ar">↗</span>
+        </a></li>
+        <li><a class="row" href="/family-tree/">
+            <span class="num">02</span>
+            <span class="t">Family Tree</span>
+            <span class="d">Interactive family tree web app.</span>
+            <span class="yr">Web</span>
+            <span class="ar">↗</span>
+        </a></li>
+        <li><a class="row" href="/projects/drop-coalescence-simulation/">
+            <span class="num">03</span>
+            <span class="t">Drop Coalescence Simulation</span>
+            <span class="d">Open-source CFD of a drop merging into a pool.</span>
+            <span class="yr">2024</span>
+            <span class="ar">↗</span>
+        </a></li>
+        <li><a class="row" href="https://suhastamvada.com">
+            <span class="num">04</span>
+            <span class="t">KYC — Know Your Citizen</span>
+            <span class="d">Open, citizen-drafted civic reforms for India.</span>
+            <span class="yr">v0.1</span>
+            <span class="ar">↗</span>
+        </a></li>
     </ul>
-    <p class="more"><a href="/projects/">All research projects</a></p>
+    <p class="more"><a href="/projects/">All research projects <span>→</span></a></p>
 </section>
 
-<section class="index-section">
-    <h2>Writing</h2>
-    <ul class="rows dated">
-        <li><a href="/write-original-content/">Write original content</a><time datetime="2026-07-08">Jul 2026</time></li>
-        <li><a href="/career-faq/">Career FAQ</a><time datetime="2026-02-27">Feb 2026</time></li>
+  <section id="writing">
+    <div class="sec-head"><h2>Writing</h2><span class="mono">03</span></div>
+    <ul class="index writing">
+      <li><a class="row" href="/write-original-content/"><span class="num">01</span><span class="t">Write original content</span><span class="d">On original writing vs. AI-generated content, and why human writing is becoming a superpower.</span><span class="yr">Jul 2026</span><span class="ar">→</span></a></li>
+      <li><a class="row" href="/career-faq/"><span class="num">02</span><span class="t">Career FAQ</span><span class="d">First principles, hands-on experience, and the skills that matter for mechanical engineers.</span><span class="yr">Feb 2026</span><span class="ar">→</span></a></li>
     </ul>
-</section>
-</main>
-<footer class="colophon">
-  <a href="/">Suhas Tamvada</a>
-  <a href="mailto:suhas@tamvada.me">suhas@tamvada.me</a>
-  <a href="/feed.xml">RSS</a>
-</footer>
+  </section>
+
+  <footer class="colophon mono">
+    <span>© Suhas Tamvada · San Jose, California</span>
+    <span class="fl"><a href="mailto:suhas@tamvada.me">Email</a><a href="/feed.xml">RSS</a></span>
+  </footer>
+</div>
 </body>
 </html>

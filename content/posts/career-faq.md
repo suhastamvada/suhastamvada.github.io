@@ -2,6 +2,7 @@
 title: Career FAQ
 date: 2026-02-27
 description: What it takes to land a mechanical engineering job at Tesla and in the industry: first principles thinking, hands-on experience, and the skills that actually matter.
+blurb: First principles, hands-on experience, and the skills that matter for mechanical engineers.
 old: career-faq.md
 ---
 
